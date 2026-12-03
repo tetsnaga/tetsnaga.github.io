@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#790a22" />
+    <meta
+      name="description"
+      content="Find USC classrooms with no scheduled class during your study window. Browse rooms and filter by building using a Fall 2026 schedule snapshot."
+    />
+    <title>Open Room · USC Classroom Finder</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">▥</span>
+        <div>Open Room <span class="brand-sub">USC CLASSROOM FINDER</span></div>
+      </div>
+      <a class="header-button" href="/">← tets.ai</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">A LITTLE SPACE TO FOCUS</p>
+          <h1>Find your next study spot.</h1>
+          <p class="subtitle">A classroom, a quiet hour, and room to think.</p>
+        </div>
+        <div class="semester"><span id="termLabel">Fall 2026</span><small>All times in Los Angeles</small></div>
+      </section>
+      <div id="notice" class="notice" role="status"></div>
+      <section class="search-panel" aria-label="Find a classroom">
+        <nav class="tabs" aria-label="Search mode">
+          <button id="findMode" aria-pressed="true">Find a room</button><button id="browseMode" aria-pressed="false">Browse classrooms</button>
+        </nav>
+        <form id="searchForm">
+          <div class="filters">
+            <label
+              >Day of the week<select id="day">
+                <option>Mon</option>
+                <option>Tue</option>
+                <option>Wed</option>
+                <option>Thu</option>
+                <option>Fri</option>
+                <option>Sat</option>
+                <option>Sun</option>
+              </select></label
+            ><label>From<input id="start" type="time" value="14:00" required /></label
+            ><label>Until<input id="end" type="time" value="16:00" required /></label
+            ><label class="building-label"
+              >Building<select id="building">
+                <option value="">All buildings</option>
+              </select></label
+            ><button type="submit" class="primary">Find a study spot</button>
+          </div>
+          <p id="formError" class="error" role="alert"></p>
+        </form>
+      </section>
+      <section id="empty" class="onboarding" role="status">
+        <h2 id="loadTitle">Loading Fall 2026 classrooms…</h2>
+        <p id="loadMessage">Finding a little space to focus.</p>
+        <button id="retry" class="primary" hidden>Try again</button>
+      </section>
+      <section id="results" hidden>
+        <div class="results-heading">
+          <div>
+            <h2 id="resultTitle"></h2>
+            <p id="resultSubtitle"></p>
+          </div>
+          <label class="room-search"
+            ><span class="sr-only">Search classroom</span><input id="query" placeholder="Search a room, e.g. THH 201" type="search"
+          /></label>
+        </div>
+        <div class="workspace">
+          <div>
+            <div id="rooms" class="room-list" aria-label="Classrooms"></div>
+            <p class="legend"><span class="swatch open"></span>No listed class <span class="swatch busy"></span>Scheduled class</p>
+          </div>
+          <aside id="detail" aria-label="Classroom schedule"></aside>
+        </div>
+      </section>
+      <footer>
+        <p>
+          Weekly teaching patterns, not live occupancy. Sessions are combined conservatively; holidays, finals, events, and locked doors are not
+          reflected. Rooms in the data may include labs or restricted spaces.
+        </p>
+        <a href="https://classes.usc.edu/" target="_blank" rel="noreferrer">USC Schedule of Classes</a
+        ><span>Independent student tool · Not affiliated with USC</span>
+      </footer>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
